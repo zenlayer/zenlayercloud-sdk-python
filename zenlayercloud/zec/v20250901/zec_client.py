@@ -332,6 +332,15 @@ class ZecClient(AbstractClient):
         model._deserialize(response)
         return model
 
+    def ImportImage(self, request):
+        """
+        通过镜像文件下载链接导入自定义镜像，导入完成后自动分发到指定节点。
+        """
+        response = self._api_call("ImportImage", request)
+        model = models.ImportImageResponse()
+        model._deserialize(response)
+        return model
+
     def DescribeDiskRegions(self, request):
         """
         查询支持售卖云硬盘的节点列表。
@@ -896,6 +905,42 @@ class ZecClient(AbstractClient):
         """
         response = self._api_call("DescribeByoipRegionAvailability", request)
         model = models.DescribeByoipRegionAvailabilityResponse()
+        model._deserialize(response)
+        return model
+
+    def WithdrawCidrAdvertisement(self, request):
+        """
+        撤销BYOIP IPv4 CIDR地址块在所在地域的宣告。
+        """
+        response = self._api_call("WithdrawCidrAdvertisement", request)
+        model = models.WithdrawCidrAdvertisementResponse()
+        model._deserialize(response)
+        return model
+
+    def ResumeCidrAdvertisement(self, request):
+        """
+        恢复BYOIP IPv4 CIDR地址块在所在地域的宣告。
+        """
+        response = self._api_call("ResumeCidrAdvertisement", request)
+        model = models.ResumeCidrAdvertisementResponse()
+        model._deserialize(response)
+        return model
+
+    def WithdrawIpv6CidrAdvertisement(self, request):
+        """
+        撤销BYOIP IPv6 CIDR地址块在所在地域的宣告。
+        """
+        response = self._api_call("WithdrawIpv6CidrAdvertisement", request)
+        model = models.WithdrawIpv6CidrAdvertisementResponse()
+        model._deserialize(response)
+        return model
+
+    def ResumeIpv6CidrAdvertisement(self, request):
+        """
+        恢复BYOIP IPv6 CIDR地址块在所在地域的宣告。
+        """
+        response = self._api_call("ResumeIpv6CidrAdvertisement", request)
+        model = models.ResumeIpv6CidrAdvertisementResponse()
         model._deserialize(response)
         return model
 

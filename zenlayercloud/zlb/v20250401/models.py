@@ -855,6 +855,7 @@ class ListenerBackend(AbstractModel):
             return
         self.instanceId = None
         self.privateIpAddress = None
+        self.nicId = None
         self.weight = None
         self.backendPort = None
         self.listenerId = None
@@ -865,6 +866,7 @@ class ListenerBackend(AbstractModel):
     def _deserialize(self, params):
         self.instanceId = params.get("instanceId")
         self.privateIpAddress = params.get("privateIpAddress")
+        self.nicId = params.get("nicId")
         self.weight = params.get("weight")
         self.backendPort = params.get("backendPort")
         self.listenerId = params.get("listenerId")
@@ -999,6 +1001,7 @@ class ListenerBackendHealth(AbstractModel):
         self.healthStatusDetail = None
         self.instanceId = None
         self.privateIpAddress = None
+        self.nicId = None
         self.weight = None
         self.backendPort = None
         self.listenerId = None
@@ -1015,6 +1018,7 @@ class ListenerBackendHealth(AbstractModel):
                 self.healthStatusDetail.append(obj)
         self.instanceId = params.get("instanceId")
         self.privateIpAddress = params.get("privateIpAddress")
+        self.nicId = params.get("nicId")
         self.weight = params.get("weight")
         self.backendPort = params.get("backendPort")
         self.listenerId = params.get("listenerId")

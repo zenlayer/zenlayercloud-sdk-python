@@ -344,6 +344,7 @@ class LocalDisk(AbstractModel):
         self.diskSize = None
         self.diskAmount = None
         self.diskCategory = None
+        self.hostFailurePolicy = None
 
     def _deserialize(self, params):
         self.diskId = params.get("diskId")
@@ -351,6 +352,7 @@ class LocalDisk(AbstractModel):
         self.diskSize = params.get("diskSize")
         self.diskAmount = params.get("diskAmount")
         self.diskCategory = params.get("diskCategory")
+        self.hostFailurePolicy = params.get("hostFailurePolicy")
 
 
 class InquiryPriceCreateInstanceResponse(AbstractModel):
@@ -627,6 +629,12 @@ class InstanceOptions(AbstractModel):
         self.nestedVirtualization = None
 
     def _deserialize(self, params):
+        if params.get("nestedVirtualization") is not None:
+            warnings.warn(
+                "nestedVirtualization 已废弃，请勿使用",
+                DeprecationWarning,
+                stacklevel=2
+            )
         self.nestedVirtualization = params.get("nestedVirtualization")
 
 
@@ -1802,6 +1810,35 @@ class ImageCopyProgress(AbstractModel):
         self.errorInfo = params.get("errorInfo")
 
 
+class ImportImageRequest(AbstractModel):
+    def __init__(self):
+        self.sourceUrl = None
+        self.imageName = None
+        self.regionId = None
+        self.osDistro = None
+        self.resourceGroupId = None
+        self.tags = None
+
+    def _deserialize(self, params):
+        self.sourceUrl = params.get("sourceUrl")
+        self.imageName = params.get("imageName")
+        self.regionId = params.get("regionId")
+        self.osDistro = params.get("osDistro")
+        self.resourceGroupId = params.get("resourceGroupId")
+        if params.get("tags") is not None:
+            self.tags = TagAssociation(params.get("tags"))
+
+
+class ImportImageResponse(AbstractModel):
+    def __init__(self):
+        self.requestId = None
+        self.imageId = None
+
+    def _deserialize(self, params):
+        self.requestId = params.get("requestId")
+        self.imageId = params.get("imageId")
+
+
 class DescribeDiskRegionsRequest(AbstractModel):
     def __init__(self):
         pass
@@ -1953,6 +1990,7 @@ class DiskInfo(AbstractModel):
         self.portable = None
         self.diskCategory = None
         self.localDiskCategory = None
+        self.hostFailurePolicy = None
         self.diskSize = None
         self.diskStatus = None
         self.instanceId = None
@@ -1977,6 +2015,7 @@ class DiskInfo(AbstractModel):
         self.portable = params.get("portable")
         self.diskCategory = params.get("diskCategory")
         self.localDiskCategory = params.get("localDiskCategory")
+        self.hostFailurePolicy = params.get("hostFailurePolicy")
         self.diskSize = params.get("diskSize")
         self.diskStatus = params.get("diskStatus")
         self.instanceId = params.get("instanceId")
@@ -2327,10 +2366,12 @@ class LocalDiskSpec(AbstractModel):
             return
         self.diskCategory = None
         self.diskSize = None
+        self.instanceTypes = None
 
     def _deserialize(self, params):
         self.diskCategory = params.get("diskCategory")
         self.diskSize = params.get("diskSize")
+        self.instanceTypes = params.get("instanceTypes")
 
 
 class DescribeSnapshotsRequest(AbstractModel):
@@ -3222,6 +3263,7 @@ class DescribeCidrsRequest(AbstractModel):
         self.cidrBlock = None
         self.source = None
         self.asn = None
+        self.anycast = None
         self.resourceGroupId = None
         self.pageSize = None
         self.pageNum = None
@@ -3235,6 +3277,7 @@ class DescribeCidrsRequest(AbstractModel):
         self.cidrBlock = params.get("cidrBlock")
         self.source = params.get("source")
         self.asn = params.get("asn")
+        self.anycast = params.get("anycast")
         self.resourceGroupId = params.get("resourceGroupId")
         self.pageSize = params.get("pageSize")
         self.pageNum = params.get("pageNum")
@@ -3286,6 +3329,8 @@ class CidrInfo(AbstractModel):
         self.resourceGroupName = None
         self.status = None
         self.asn = None
+        self.anycast = None
+        self.advertiseStatus = None
         self.tags = None
         self.asnObservation = None
         self.availableCidr = None
@@ -3321,6 +3366,8 @@ class CidrInfo(AbstractModel):
         self.resourceGroupName = params.get("resourceGroupName")
         self.status = params.get("status")
         self.asn = params.get("asn")
+        self.anycast = params.get("anycast")
+        self.advertiseStatus = params.get("advertiseStatus")
         if params.get("tags") is not None:
             self.tags = Tags(params.get("tags"))
         if params.get("asnObservation") is not None:
@@ -3492,6 +3539,7 @@ class DescribeIpv6CidrsRequest(AbstractModel):
         self.cidrBlock = None
         self.source = None
         self.asn = None
+        self.anycast = None
         self.resourceGroupId = None
         self.pageSize = None
         self.pageNum = None
@@ -3505,6 +3553,7 @@ class DescribeIpv6CidrsRequest(AbstractModel):
         self.cidrBlock = params.get("cidrBlock")
         self.source = params.get("source")
         self.asn = params.get("asn")
+        self.anycast = params.get("anycast")
         self.resourceGroupId = params.get("resourceGroupId")
         self.pageSize = params.get("pageSize")
         self.pageNum = params.get("pageNum")
@@ -3555,6 +3604,8 @@ class Ipv6CidrInfo(AbstractModel):
         self.resourceGroup = None
         self.status = None
         self.asn = None
+        self.anycast = None
+        self.advertiseStatus = None
         self.tags = None
         self.asnObservation = None
 
@@ -3576,6 +3627,8 @@ class Ipv6CidrInfo(AbstractModel):
             self.resourceGroup = ResourceGroupInfo(params.get("resourceGroup"))
         self.status = params.get("status")
         self.asn = params.get("asn")
+        self.anycast = params.get("anycast")
+        self.advertiseStatus = params.get("advertiseStatus")
         if params.get("tags") is not None:
             self.tags = Tags(params.get("tags"))
         if params.get("asnObservation") is not None:
@@ -3646,6 +3699,7 @@ class ByoipCreateItem(AbstractModel):
         self.regionId = None
         self.asn = None
         self.subnetMaskLength = None
+        self.anycast = None
 
     def _deserialize(self, params):
         self.cidrBlock = params.get("cidrBlock")
@@ -3653,6 +3707,7 @@ class ByoipCreateItem(AbstractModel):
         self.regionId = params.get("regionId")
         self.asn = params.get("asn")
         self.subnetMaskLength = params.get("subnetMaskLength")
+        self.anycast = params.get("anycast")
 
 
 class CreateByoipResponse(AbstractModel):
@@ -4023,6 +4078,70 @@ class ByoipLineAvailability(AbstractModel):
         self.status = params.get("status")
 
 
+class WithdrawCidrAdvertisementRequest(AbstractModel):
+    def __init__(self):
+        self.cidrId = None
+
+    def _deserialize(self, params):
+        self.cidrId = params.get("cidrId")
+
+
+class WithdrawCidrAdvertisementResponse(AbstractModel):
+    def __init__(self):
+        self.requestId = None
+
+    def _deserialize(self, params):
+        self.requestId = params.get("requestId")
+
+
+class ResumeCidrAdvertisementRequest(AbstractModel):
+    def __init__(self):
+        self.cidrId = None
+
+    def _deserialize(self, params):
+        self.cidrId = params.get("cidrId")
+
+
+class ResumeCidrAdvertisementResponse(AbstractModel):
+    def __init__(self):
+        self.requestId = None
+
+    def _deserialize(self, params):
+        self.requestId = params.get("requestId")
+
+
+class WithdrawIpv6CidrAdvertisementRequest(AbstractModel):
+    def __init__(self):
+        self.cidrId = None
+
+    def _deserialize(self, params):
+        self.cidrId = params.get("cidrId")
+
+
+class WithdrawIpv6CidrAdvertisementResponse(AbstractModel):
+    def __init__(self):
+        self.requestId = None
+
+    def _deserialize(self, params):
+        self.requestId = params.get("requestId")
+
+
+class ResumeIpv6CidrAdvertisementRequest(AbstractModel):
+    def __init__(self):
+        self.cidrId = None
+
+    def _deserialize(self, params):
+        self.cidrId = params.get("cidrId")
+
+
+class ResumeIpv6CidrAdvertisementResponse(AbstractModel):
+    def __init__(self):
+        self.requestId = None
+
+    def _deserialize(self, params):
+        self.requestId = params.get("requestId")
+
+
 class DescribeEipNetworkLineTypesRequest(AbstractModel):
     def __init__(self):
         self.regionId = None
@@ -4205,6 +4324,7 @@ class DescribeEipsRequest(AbstractModel):
         self.instanceId = None
         self.associatedId = None
         self.cidrIds = None
+        self.anycast = None
         self.resourceGroupId = None
         self.tagKeys = None
         self.tags = None
@@ -4226,6 +4346,7 @@ class DescribeEipsRequest(AbstractModel):
         self.instanceId = params.get("instanceId")
         self.associatedId = params.get("associatedId")
         self.cidrIds = params.get("cidrIds")
+        self.anycast = params.get("anycast")
         self.resourceGroupId = params.get("resourceGroupId")
         self.tagKeys = params.get("tagKeys")
         if params.get("tags") is not None:
@@ -4273,6 +4394,7 @@ class EipInfo(AbstractModel):
         self.networkLineType = None
         self.internetChargeType = None
         self.cidrId = None
+        self.anycast = None
         self.nicId = None
         self.associatedId = None
         self.associatedType = None
@@ -4313,6 +4435,7 @@ class EipInfo(AbstractModel):
         self.networkLineType = params.get("networkLineType")
         self.internetChargeType = params.get("internetChargeType")
         self.cidrId = params.get("cidrId")
+        self.anycast = params.get("anycast")
         if params.get("nicId") is not None:
             warnings.warn(
                 "nicId 已废弃，请勿使用",
@@ -8009,6 +8132,7 @@ class DdosFingerprintRule(AbstractModel):
         self.offset = None
         self.matchBytes = None
         self.action = None
+        self.priority = None
 
     def _deserialize(self, params):
         self.protocol = params.get("protocol")
@@ -8021,6 +8145,7 @@ class DdosFingerprintRule(AbstractModel):
         self.offset = params.get("offset")
         self.matchBytes = params.get("matchBytes")
         self.action = params.get("action")
+        self.priority = params.get("priority")
 
 
 class DdosReflectUdpPort(AbstractModel):

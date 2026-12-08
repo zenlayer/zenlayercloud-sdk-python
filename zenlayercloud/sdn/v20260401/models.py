@@ -508,6 +508,7 @@ class CreatePortRequest(AbstractModel):
         self.businessEntityName = None
         self.marketingOptions = None
         self.tags = None
+        self.lagName = None
 
     def _deserialize(self, params):
         self.dcId = params.get("dcId")
@@ -519,6 +520,7 @@ class CreatePortRequest(AbstractModel):
             self.marketingOptions = MarketingInfo(params.get("marketingOptions"))
         if params.get("tags") is not None:
             self.tags = TagAssociation(params.get("tags"))
+        self.lagName = params.get("lagName")
 
 
 class MarketingInfo(AbstractModel):
@@ -573,11 +575,13 @@ class CreatePortResponse(AbstractModel):
         self.requestId = None
         self.orderNumber = None
         self.portId = None
+        self.lagId = None
 
     def _deserialize(self, params):
         self.requestId = params.get("requestId")
         self.orderNumber = params.get("orderNumber")
         self.portId = params.get("portId")
+        self.lagId = params.get("lagId")
 
 
 class DestroyPortRequest(AbstractModel):
@@ -707,6 +711,7 @@ class PortInfo(AbstractModel):
         self.portName = None
         self.portRemarks = None
         self.portType = None
+        self.portMode = None
         self.dcId = None
         self.dcName = None
         self.cityName = None
@@ -729,6 +734,7 @@ class PortInfo(AbstractModel):
         self.portName = params.get("portName")
         self.portRemarks = params.get("portRemarks")
         self.portType = params.get("portType")
+        self.portMode = params.get("portMode")
         self.dcId = params.get("dcId")
         self.dcName = params.get("dcName")
         self.cityName = params.get("cityName")
@@ -3452,5 +3458,321 @@ class InternetHaLink(AbstractModel):
         self.peerPortVlan = params.get("peerPortVlan")
         if params.get("interconnect") is not None:
             self.interconnect = InternetInterconnect(params.get("interconnect"))
+
+
+class AddLagMemberRequest(AbstractModel):
+    def __init__(self):
+        self.lagId = None
+        self.portId = None
+
+    def _deserialize(self, params):
+        self.lagId = params.get("lagId")
+        self.portId = params.get("portId")
+
+
+class AddLagMemberResponse(AbstractModel):
+    def __init__(self):
+        self.requestId = None
+
+    def _deserialize(self, params):
+        self.requestId = params.get("requestId")
+
+
+class RemoveLagMemberRequest(AbstractModel):
+    def __init__(self):
+        self.lagId = None
+        self.portId = None
+
+    def _deserialize(self, params):
+        self.lagId = params.get("lagId")
+        self.portId = params.get("portId")
+
+
+class RemoveLagMemberResponse(AbstractModel):
+    def __init__(self):
+        self.requestId = None
+
+    def _deserialize(self, params):
+        self.requestId = params.get("requestId")
+
+
+class DeleteLagRequest(AbstractModel):
+    def __init__(self):
+        self.lagId = None
+
+    def _deserialize(self, params):
+        self.lagId = params.get("lagId")
+
+
+class DeleteLagResponse(AbstractModel):
+    def __init__(self):
+        self.requestId = None
+
+    def _deserialize(self, params):
+        self.requestId = params.get("requestId")
+
+
+class DescribeLagTrafficRequest(AbstractModel):
+    def __init__(self):
+        self.lagId = None
+        self.startTime = None
+        self.endTime = None
+        self.period = None
+        self.statistic = None
+
+    def _deserialize(self, params):
+        self.lagId = params.get("lagId")
+        self.startTime = params.get("startTime")
+        self.endTime = params.get("endTime")
+        self.period = params.get("period")
+        self.statistic = params.get("statistic")
+
+
+class DescribeLagTrafficResponse(AbstractModel):
+    def __init__(self):
+        self.requestId = None
+        self.dataList = None
+        self.in95 = None
+        self.inAvg = None
+        self.inMax = None
+        self.inMin = None
+        self.out95 = None
+        self.outAvg = None
+        self.outMax = None
+        self.outMin = None
+        self.unit = None
+        self.memberTrafficRatios = None
+
+    def _deserialize(self, params):
+        self.requestId = params.get("requestId")
+        if params.get("dataList") is not None:
+            self.dataList = []
+            for item in params.get("dataList"):
+                obj = TrafficData(item)
+                self.dataList.append(obj)
+        self.in95 = params.get("in95")
+        self.inAvg = params.get("inAvg")
+        self.inMax = params.get("inMax")
+        self.inMin = params.get("inMin")
+        self.out95 = params.get("out95")
+        self.outAvg = params.get("outAvg")
+        self.outMax = params.get("outMax")
+        self.outMin = params.get("outMin")
+        self.unit = params.get("unit")
+        if params.get("memberTrafficRatios") is not None:
+            self.memberTrafficRatios = []
+            for item in params.get("memberTrafficRatios"):
+                obj = LagMemberTrafficRatio(item)
+                self.memberTrafficRatios.append(obj)
+
+
+class LagMemberTrafficRatio(AbstractModel):
+    def __init__(self, params=None):
+        if params is None:
+            params = {}
+        if len(params) > 0:
+            self._deserialize(params)
+            return
+        self.portId = None
+        self.portName = None
+        self.inPercentage = None
+        self.outPercentage = None
+
+    def _deserialize(self, params):
+        self.portId = params.get("portId")
+        self.portName = params.get("portName")
+        self.inPercentage = params.get("inPercentage")
+        self.outPercentage = params.get("outPercentage")
+
+
+class DescribeLagsRequest(AbstractModel):
+    def __init__(self):
+        self.pageSize = None
+        self.pageNum = None
+        self.lagIds = None
+        self.lagName = None
+        self.dcId = None
+        self.resourceGroupId = None
+
+    def _deserialize(self, params):
+        self.pageSize = params.get("pageSize")
+        self.pageNum = params.get("pageNum")
+        self.lagIds = params.get("lagIds")
+        self.lagName = params.get("lagName")
+        self.dcId = params.get("dcId")
+        self.resourceGroupId = params.get("resourceGroupId")
+
+
+class DescribeLagsResponse(AbstractModel):
+    def __init__(self):
+        self.requestId = None
+        self.totalCount = None
+        self.dataSet = None
+
+    def _deserialize(self, params):
+        self.requestId = params.get("requestId")
+        self.totalCount = params.get("totalCount")
+        if params.get("dataSet") is not None:
+            self.dataSet = []
+            for item in params.get("dataSet"):
+                obj = LagDetail(item)
+                self.dataSet.append(obj)
+
+
+class LagDetail(AbstractModel):
+    def __init__(self, params=None):
+        if params is None:
+            params = {}
+        if len(params) > 0:
+            self._deserialize(params)
+            return
+        self.lagId = None
+        self.lagName = None
+        self.dcId = None
+        self.dcName = None
+        self.cityName = None
+        self.areaName = None
+        self.portType = None
+        self.portCategory = None
+        self.totalBandwidth = None
+        self.usedBandwidth = None
+        self.lagStatus = None
+        self.connectionStatus = None
+        self.memberCount = None
+        self.memberUpCount = None
+        self.businessCount = None
+        self.isDeletable = None
+        self.isShared = None
+        self.members = None
+        self.createdTime = None
+
+    def _deserialize(self, params):
+        self.lagId = params.get("lagId")
+        self.lagName = params.get("lagName")
+        self.dcId = params.get("dcId")
+        self.dcName = params.get("dcName")
+        self.cityName = params.get("cityName")
+        self.areaName = params.get("areaName")
+        self.portType = params.get("portType")
+        self.portCategory = params.get("portCategory")
+        self.totalBandwidth = params.get("totalBandwidth")
+        self.usedBandwidth = params.get("usedBandwidth")
+        self.lagStatus = params.get("lagStatus")
+        self.connectionStatus = params.get("connectionStatus")
+        self.memberCount = params.get("memberCount")
+        self.memberUpCount = params.get("memberUpCount")
+        self.businessCount = params.get("businessCount")
+        self.isDeletable = params.get("isDeletable")
+        self.isShared = params.get("isShared")
+        if params.get("members") is not None:
+            self.members = []
+            for item in params.get("members"):
+                obj = LagMember(item)
+                self.members.append(obj)
+        self.createdTime = params.get("createdTime")
+
+
+class LagMember(AbstractModel):
+    def __init__(self, params=None):
+        if params is None:
+            params = {}
+        if len(params) > 0:
+            self._deserialize(params)
+            return
+        self.portId = None
+        self.portName = None
+        self.physicalStatus = None
+        self.memberStatus = None
+        self.lacpStatus = None
+        self.joinTime = None
+
+    def _deserialize(self, params):
+        self.portId = params.get("portId")
+        self.portName = params.get("portName")
+        self.physicalStatus = params.get("physicalStatus")
+        self.memberStatus = params.get("memberStatus")
+        self.lacpStatus = params.get("lacpStatus")
+        self.joinTime = params.get("joinTime")
+
+
+class CreateLagRequest(AbstractModel):
+    def __init__(self):
+        self.portId = None
+        self.lagName = None
+
+    def _deserialize(self, params):
+        self.portId = params.get("portId")
+        self.lagName = params.get("lagName")
+
+
+class CreateLagResponse(AbstractModel):
+    def __init__(self):
+        self.requestId = None
+        self.lagId = None
+
+    def _deserialize(self, params):
+        self.requestId = params.get("requestId")
+        self.lagId = params.get("lagId")
+
+
+class ModifyLagAttributeRequest(AbstractModel):
+    def __init__(self):
+        self.lagId = None
+        self.lagName = None
+
+    def _deserialize(self, params):
+        self.lagId = params.get("lagId")
+        self.lagName = params.get("lagName")
+
+
+class ModifyLagAttributeResponse(AbstractModel):
+    def __init__(self):
+        self.requestId = None
+
+    def _deserialize(self, params):
+        self.requestId = params.get("requestId")
+
+
+class DescribeLagAvailablePortsRequest(AbstractModel):
+    def __init__(self):
+        self.lagId = None
+
+    def _deserialize(self, params):
+        self.lagId = params.get("lagId")
+
+
+class DescribeLagAvailablePortsResponse(AbstractModel):
+    def __init__(self):
+        self.requestId = None
+        self.dataSet = None
+
+    def _deserialize(self, params):
+        self.requestId = params.get("requestId")
+        if params.get("dataSet") is not None:
+            self.dataSet = []
+            for item in params.get("dataSet"):
+                obj = LagAvailablePort(item)
+                self.dataSet.append(obj)
+
+
+class LagAvailablePort(AbstractModel):
+    def __init__(self, params=None):
+        if params is None:
+            params = {}
+        if len(params) > 0:
+            self._deserialize(params)
+            return
+        self.portId = None
+        self.portName = None
+        self.portType = None
+        self.physicalStatus = None
+        self.cityName = None
+
+    def _deserialize(self, params):
+        self.portId = params.get("portId")
+        self.portName = params.get("portName")
+        self.portType = params.get("portType")
+        self.physicalStatus = params.get("physicalStatus")
+        self.cityName = params.get("cityName")
 
 

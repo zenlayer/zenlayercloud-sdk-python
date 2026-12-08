@@ -683,3 +683,75 @@ class SdnClient(AbstractClient):
         model._deserialize(response)
         return model
 
+    def AddLagMember(self, request):
+        """
+        添加已有数据中心端口到 LAG。
+        """
+        response = self._api_call("AddLagMember", request)
+        model = models.AddLagMemberResponse()
+        model._deserialize(response)
+        return model
+
+    def RemoveLagMember(self, request):
+        """
+        移除 LAG 的成员端口，移除后的端口保留为普通数据中心端口。
+        """
+        response = self._api_call("RemoveLagMember", request)
+        model = models.RemoveLagMemberResponse()
+        model._deserialize(response)
+        return model
+
+    def DeleteLag(self, request):
+        """
+        删除 LAG，唯一的成员端口保留为普通数据中心端口。
+        """
+        response = self._api_call("DeleteLag", request)
+        model = models.DeleteLagResponse()
+        model._deserialize(response)
+        return model
+
+    def DescribeLagTraffic(self, request):
+        """
+        查询 LAG 的聚合流量及各成员端口的流量占比。
+        """
+        response = self._api_call("DescribeLagTraffic", request)
+        model = models.DescribeLagTrafficResponse()
+        model._deserialize(response)
+        return model
+
+    def DescribeLags(self, request):
+        """
+        查询 LAG 列表及其成员端口。
+        """
+        response = self._api_call("DescribeLags", request)
+        model = models.DescribeLagsResponse()
+        model._deserialize(response)
+        return model
+
+    def CreateLag(self, request):
+        """
+        使用已有数据中心端口创建 LAG，该端口作为 LAG 的首个成员。
+        """
+        response = self._api_call("CreateLag", request)
+        model = models.CreateLagResponse()
+        model._deserialize(response)
+        return model
+
+    def ModifyLagAttribute(self, request):
+        """
+        修改 LAG 名称。
+        """
+        response = self._api_call("ModifyLagAttribute", request)
+        model = models.ModifyLagAttributeResponse()
+        model._deserialize(response)
+        return model
+
+    def DescribeLagAvailablePorts(self, request):
+        """
+        查询可用于创建 LAG 或可加入指定 LAG 的数据中心端口。
+        """
+        response = self._api_call("DescribeLagAvailablePorts", request)
+        model = models.DescribeLagAvailablePortsResponse()
+        model._deserialize(response)
+        return model
+
