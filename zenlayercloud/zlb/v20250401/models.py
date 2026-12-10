@@ -345,6 +345,7 @@ class CreateLoadBalancerRequest(AbstractModel):
         self.marketingOptions = None
         self.tags = None
         self.securityGroupId = None
+        self.dryRun = None
 
     def _deserialize(self, params):
         self.regionId = params.get("regionId")
@@ -374,6 +375,7 @@ class CreateLoadBalancerRequest(AbstractModel):
         if params.get("tags") is not None:
             self.tags = TagAssociation(params.get("tags"))
         self.securityGroupId = params.get("securityGroupId")
+        self.dryRun = params.get("dryRun")
 
 
 class MarketingInfo(AbstractModel):

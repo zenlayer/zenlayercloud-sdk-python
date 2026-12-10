@@ -517,6 +517,7 @@ class CreateZecInstancesRequest(AbstractModel):
         self.tags = None
         self.userData = None
         self.instanceOptions = None
+        self.dryRun = None
 
     def _deserialize(self, params):
         self.zoneId = params.get("zoneId")
@@ -570,6 +571,7 @@ class CreateZecInstancesRequest(AbstractModel):
         self.userData = params.get("userData")
         if params.get("instanceOptions") is not None:
             self.instanceOptions = InstanceOptions(params.get("instanceOptions"))
+        self.dryRun = params.get("dryRun")
 
 
 class MarketingInfo(AbstractModel):
@@ -4594,6 +4596,7 @@ class CreateEipsRequest(AbstractModel):
         self.instanceIds = None
         self.bindType = None
         self.rateLimitMode = None
+        self.dryRun = None
 
     def _deserialize(self, params):
         self.regionId = params.get("regionId")
@@ -4631,6 +4634,7 @@ class CreateEipsRequest(AbstractModel):
         self.instanceIds = params.get("instanceIds")
         self.bindType = params.get("bindType")
         self.rateLimitMode = params.get("rateLimitMode")
+        self.dryRun = params.get("dryRun")
 
 
 class CreateEipsResponse(AbstractModel):
@@ -7572,6 +7576,7 @@ class CreateNatGatewayRequest(AbstractModel):
         self.securityGroupId = None
         self.resourceGroupId = None
         self.tags = None
+        self.dryRun = None
 
     def _deserialize(self, params):
         self.regionId = params.get("regionId")
@@ -7582,6 +7587,7 @@ class CreateNatGatewayRequest(AbstractModel):
         self.resourceGroupId = params.get("resourceGroupId")
         if params.get("tags") is not None:
             self.tags = TagAssociation(params.get("tags"))
+        self.dryRun = params.get("dryRun")
 
 
 class CreateNatGatewayResponse(AbstractModel):
