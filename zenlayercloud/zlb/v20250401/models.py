@@ -345,6 +345,7 @@ class CreateLoadBalancerRequest(AbstractModel):
         self.marketingOptions = None
         self.tags = None
         self.securityGroupId = None
+        self.clientToken = None
         self.dryRun = None
 
     def _deserialize(self, params):
@@ -375,6 +376,7 @@ class CreateLoadBalancerRequest(AbstractModel):
         if params.get("tags") is not None:
             self.tags = TagAssociation(params.get("tags"))
         self.securityGroupId = params.get("securityGroupId")
+        self.clientToken = params.get("clientToken")
         self.dryRun = params.get("dryRun")
 
 
@@ -679,6 +681,7 @@ class Listener(AbstractModel):
         self.algoOpts = None
         self.proxyProtocol = None
         self.idleTimeout = None
+        self.drainTimeout = None
 
     def _deserialize(self, params):
         self.listenerId = params.get("listenerId")
@@ -695,6 +698,7 @@ class Listener(AbstractModel):
         self.algoOpts = params.get("algoOpts")
         self.proxyProtocol = params.get("proxyProtocol")
         self.idleTimeout = params.get("idleTimeout")
+        self.drainTimeout = params.get("drainTimeout")
 
 
 class HealthCheck(AbstractModel):
@@ -741,8 +745,10 @@ class CreateListenerRequest(AbstractModel):
         self.kind = None
         self.persistent = None
         self.idleTimeout = None
+        self.drainTimeout = None
         self.algoOpts = None
         self.proxyProtocol = None
+        self.clientToken = None
 
     def _deserialize(self, params):
         self.loadBalancerId = params.get("loadBalancerId")
@@ -755,8 +761,10 @@ class CreateListenerRequest(AbstractModel):
         self.kind = params.get("kind")
         self.persistent = params.get("persistent")
         self.idleTimeout = params.get("idleTimeout")
+        self.drainTimeout = params.get("drainTimeout")
         self.algoOpts = params.get("algoOpts")
         self.proxyProtocol = params.get("proxyProtocol")
+        self.clientToken = params.get("clientToken")
 
 
 class CreateListenerResponse(AbstractModel):
@@ -780,6 +788,7 @@ class ModifyListenerRequest(AbstractModel):
         self.kind = None
         self.persistent = None
         self.idleTimeout = None
+        self.drainTimeout = None
         self.algoOpts = None
         self.proxyProtocol = None
 
@@ -794,6 +803,7 @@ class ModifyListenerRequest(AbstractModel):
         self.kind = params.get("kind")
         self.persistent = params.get("persistent")
         self.idleTimeout = params.get("idleTimeout")
+        self.drainTimeout = params.get("drainTimeout")
         self.algoOpts = params.get("algoOpts")
         self.proxyProtocol = params.get("proxyProtocol")
 
@@ -822,6 +832,47 @@ class DeleteListenerResponse(AbstractModel):
 
     def _deserialize(self, params):
         self.requestId = params.get("requestId")
+
+
+class DeleteListenersRequest(AbstractModel):
+    def __init__(self):
+        self.loadBalancerId = None
+        self.listenerIds = None
+
+    def _deserialize(self, params):
+        self.loadBalancerId = params.get("loadBalancerId")
+        self.listenerIds = params.get("listenerIds")
+
+
+class DeleteListenersResponse(AbstractModel):
+    def __init__(self):
+        self.requestId = None
+        self.failedListeners = None
+
+    def _deserialize(self, params):
+        self.requestId = params.get("requestId")
+        if params.get("failedListeners") is not None:
+            self.failedListeners = []
+            for item in params.get("failedListeners"):
+                obj = DeleteListenersFailedItem(item)
+                self.failedListeners.append(obj)
+
+
+class DeleteListenersFailedItem(AbstractModel):
+    def __init__(self, params=None):
+        if params is None:
+            params = {}
+        if len(params) > 0:
+            self._deserialize(params)
+            return
+        self.listenerId = None
+        self.errorCode = None
+        self.errorMsg = None
+
+    def _deserialize(self, params):
+        self.listenerId = params.get("listenerId")
+        self.errorCode = params.get("errorCode")
+        self.errorMsg = params.get("errorMsg")
 
 
 class DescribeBackendsRequest(AbstractModel):

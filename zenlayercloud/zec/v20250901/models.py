@@ -1488,6 +1488,45 @@ class AcceleratorTypeQuotaItem(AbstractModel):
             self.price = PriceItem(params.get("price"))
 
 
+class DescribeInstanceTypeNetworkLimitsRequest(AbstractModel):
+    def __init__(self):
+        self.instanceTypes = None
+
+    def _deserialize(self, params):
+        self.instanceTypes = params.get("instanceTypes")
+
+
+class DescribeInstanceTypeNetworkLimitsResponse(AbstractModel):
+    def __init__(self):
+        self.requestId = None
+        self.networkLimitSet = None
+
+    def _deserialize(self, params):
+        self.requestId = params.get("requestId")
+        if params.get("networkLimitSet") is not None:
+            self.networkLimitSet = []
+            for item in params.get("networkLimitSet"):
+                obj = InstanceTypeNetworkLimit(item)
+                self.networkLimitSet.append(obj)
+
+
+class InstanceTypeNetworkLimit(AbstractModel):
+    def __init__(self, params=None):
+        if params is None:
+            params = {}
+        if len(params) > 0:
+            self._deserialize(params)
+            return
+        self.instanceType = None
+        self.maxNicCount = None
+        self.maxIpv4PerNic = None
+
+    def _deserialize(self, params):
+        self.instanceType = params.get("instanceType")
+        self.maxNicCount = params.get("maxNicCount")
+        self.maxIpv4PerNic = params.get("maxIpv4PerNic")
+
+
 class DescribeImagesRequest(AbstractModel):
     def __init__(self):
         self.zoneId = None
@@ -5660,6 +5699,7 @@ class CreateCrossRegionBandwidthRequest(AbstractModel):
         self.regionZ = None
         self.bandwidth = None
         self.bandwidthCap = None
+        self.tags = None
 
     def _deserialize(self, params):
         self.vpcId = params.get("vpcId")
@@ -5671,6 +5711,8 @@ class CreateCrossRegionBandwidthRequest(AbstractModel):
         self.regionZ = params.get("regionZ")
         self.bandwidth = params.get("bandwidth")
         self.bandwidthCap = params.get("bandwidthCap")
+        if params.get("tags") is not None:
+            self.tags = TagAssociation(params.get("tags"))
 
 
 class CreateCrossRegionBandwidthResponse(AbstractModel):
@@ -5696,6 +5738,8 @@ class DescribeCrossRegionBandwidthRequest(AbstractModel):
         self.pageSize = None
         self.pageNum = None
         self.resourceGroupId = None
+        self.tagKeys = None
+        self.tags = None
 
     def _deserialize(self, params):
         self.crossRegionBandwidthIds = params.get("crossRegionBandwidthIds")
@@ -5707,6 +5751,12 @@ class DescribeCrossRegionBandwidthRequest(AbstractModel):
         self.pageSize = params.get("pageSize")
         self.pageNum = params.get("pageNum")
         self.resourceGroupId = params.get("resourceGroupId")
+        self.tagKeys = params.get("tagKeys")
+        if params.get("tags") is not None:
+            self.tags = []
+            for item in params.get("tags"):
+                obj = Tag(item)
+                self.tags.append(obj)
 
 
 class DescribeCrossRegionBandwidthResponse(AbstractModel):
@@ -5745,6 +5795,7 @@ class CrossRegionBandwidthInfo(AbstractModel):
         self.expiredTime = None
         self.resourceGroupId = None
         self.resourceGroupName = None
+        self.tags = None
 
     def _deserialize(self, params):
         self.crossRegionBandwidthId = params.get("crossRegionBandwidthId")
@@ -5760,6 +5811,8 @@ class CrossRegionBandwidthInfo(AbstractModel):
         self.expiredTime = params.get("expiredTime")
         self.resourceGroupId = params.get("resourceGroupId")
         self.resourceGroupName = params.get("resourceGroupName")
+        if params.get("tags") is not None:
+            self.tags = Tags(params.get("tags"))
 
 
 class InquiryPriceModifyCrossRegionBandwidthRequest(AbstractModel):
@@ -6489,6 +6542,8 @@ class DescribeUnmanagedEgressIpsRequest(AbstractModel):
         self.vpcId = None
         self.pageSize = None
         self.pageNum = None
+        self.tagKeys = None
+        self.tags = None
 
     def _deserialize(self, params):
         self.unmanagedEgressIpIds = params.get("unmanagedEgressIpIds")
@@ -6496,6 +6551,12 @@ class DescribeUnmanagedEgressIpsRequest(AbstractModel):
         self.vpcId = params.get("vpcId")
         self.pageSize = params.get("pageSize")
         self.pageNum = params.get("pageNum")
+        self.tagKeys = params.get("tagKeys")
+        if params.get("tags") is not None:
+            self.tags = []
+            for item in params.get("tags"):
+                obj = Tag(item)
+                self.tags.append(obj)
 
 
 class DescribeUnmanagedEgressIpsResponse(AbstractModel):
@@ -6531,6 +6592,7 @@ class UnmanagedEgressIpInfo(AbstractModel):
         self.bandwidthCap = None
         self.rateLimitMode = None
         self.createTime = None
+        self.tags = None
 
     def _deserialize(self, params):
         self.unmanagedEgressIpId = params.get("unmanagedEgressIpId")
@@ -6543,6 +6605,8 @@ class UnmanagedEgressIpInfo(AbstractModel):
         self.bandwidthCap = params.get("bandwidthCap")
         self.rateLimitMode = params.get("rateLimitMode")
         self.createTime = params.get("createTime")
+        if params.get("tags") is not None:
+            self.tags = Tags(params.get("tags"))
 
 
 class ModifyUnmanagedEgressIpBandwidthLimitModeRequest(AbstractModel):
@@ -7096,6 +7160,8 @@ class DescribeSubnetsRequest(AbstractModel):
         self.pageNum = None
         self.vpcIds = None
         self.dhcpOptionsSetId = None
+        self.tagKeys = None
+        self.tags = None
 
     def _deserialize(self, params):
         self.subnetIds = params.get("subnetIds")
@@ -7106,6 +7172,12 @@ class DescribeSubnetsRequest(AbstractModel):
         self.pageNum = params.get("pageNum")
         self.vpcIds = params.get("vpcIds")
         self.dhcpOptionsSetId = params.get("dhcpOptionsSetId")
+        self.tagKeys = params.get("tagKeys")
+        if params.get("tags") is not None:
+            self.tags = []
+            for item in params.get("tags"):
+                obj = Tag(item)
+                self.tags.append(obj)
 
 
 class DescribeSubnetsResponse(AbstractModel):
@@ -7149,6 +7221,7 @@ class SubnetInfo(AbstractModel):
         self.dhcpOptionsSetId = None
         self.ipv6MaskLength = None
         self.ipv6CidrBlocks = None
+        self.tags = None
 
     def _deserialize(self, params):
         self.subnetId = params.get("subnetId")
@@ -7173,6 +7246,8 @@ class SubnetInfo(AbstractModel):
             for item in params.get("ipv6CidrBlocks"):
                 obj = SubnetIpv6CidrBlockInfo(item)
                 self.ipv6CidrBlocks.append(obj)
+        if params.get("tags") is not None:
+            self.tags = Tags(params.get("tags"))
 
 
 class SubnetIpv6CidrBlockInfo(AbstractModel):
@@ -7217,6 +7292,7 @@ class CreateSubnetRequest(AbstractModel):
         self.dhcpOptionsSetId = None
         self.ipv6CidrBlockId = None
         self.ipv6MaskLength = None
+        self.tags = None
 
     def _deserialize(self, params):
         self.vpcId = params.get("vpcId")
@@ -7228,6 +7304,8 @@ class CreateSubnetRequest(AbstractModel):
         self.dhcpOptionsSetId = params.get("dhcpOptionsSetId")
         self.ipv6CidrBlockId = params.get("ipv6CidrBlockId")
         self.ipv6MaskLength = params.get("ipv6MaskLength")
+        if params.get("tags") is not None:
+            self.tags = TagAssociation(params.get("tags"))
 
 
 class CreateSubnetResponse(AbstractModel):
@@ -7349,6 +7427,7 @@ class SubnetCreateItem(AbstractModel):
         self.dhcpOptionsSetId = None
         self.ipv6CidrBlockId = None
         self.ipv6MaskLength = None
+        self.tags = None
 
     def _deserialize(self, params):
         self.name = params.get("name")
@@ -7359,6 +7438,8 @@ class SubnetCreateItem(AbstractModel):
         self.dhcpOptionsSetId = params.get("dhcpOptionsSetId")
         self.ipv6CidrBlockId = params.get("ipv6CidrBlockId")
         self.ipv6MaskLength = params.get("ipv6MaskLength")
+        if params.get("tags") is not None:
+            self.tags = TagAssociation(params.get("tags"))
 
 
 class CreateSubnetsResponse(AbstractModel):
@@ -8290,6 +8371,7 @@ class DescribePolicyDetailResponse(AbstractModel):
         self.reflectUdpPort = None
         self.trafficControl = None
         self.fingerPrintRules = None
+        self.tags = None
 
     def _deserialize(self, params):
         self.requestId = params.get("requestId")
@@ -8319,6 +8401,8 @@ class DescribePolicyDetailResponse(AbstractModel):
             for item in params.get("fingerPrintRules"):
                 obj = DdosFingerprintRule(item)
                 self.fingerPrintRules.append(obj)
+        if params.get("tags") is not None:
+            self.tags = Tags(params.get("tags"))
 
 
 class ModifyPolicyRequest(AbstractModel):

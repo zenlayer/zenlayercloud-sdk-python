@@ -161,6 +161,15 @@ class ZlbClient(AbstractClient):
         model._deserialize(response)
         return model
 
+    def DeleteListeners(self, request):
+        """
+        删除指定负载均衡实例下的一个或多个监听器。
+        """
+        response = self._api_call("DeleteListeners", request)
+        model = models.DeleteListenersResponse()
+        model._deserialize(response)
+        return model
+
     def DescribeBackends(self, request):
         """
         查询负载均衡实例已绑定的后端服务及其转发配置。

@@ -2009,6 +2009,7 @@ class CreateByoipRequest(AbstractModel):
         self.ipType = None
         self.cidr = None
         self.asn = None
+        self.zoneId = None
         self.publicVirtualInterfaceId = None
         self.tags = None
 
@@ -2016,6 +2017,7 @@ class CreateByoipRequest(AbstractModel):
         self.ipType = params.get("ipType")
         self.cidr = params.get("cidr")
         self.asn = params.get("asn")
+        self.zoneId = params.get("zoneId")
         self.publicVirtualInterfaceId = params.get("publicVirtualInterfaceId")
         if params.get("tags") is not None:
             self.tags = TagAssociation(params.get("tags"))

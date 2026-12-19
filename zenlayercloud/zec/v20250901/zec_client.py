@@ -260,6 +260,15 @@ class ZecClient(AbstractClient):
         model._deserialize(response)
         return model
 
+    def DescribeInstanceTypeNetworkLimits(self, request):
+        """
+        查询实例规格最多可绑定的网卡数量，以及每块网卡最多可分配的内网 IPv4 地址数量。
+        """
+        response = self._api_call("DescribeInstanceTypeNetworkLimits", request)
+        model = models.DescribeInstanceTypeNetworkLimitsResponse()
+        model._deserialize(response)
+        return model
+
     def DescribeImages(self, request):
         """
         查询某节点支持的镜像列表。
