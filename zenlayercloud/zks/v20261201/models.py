@@ -1704,6 +1704,43 @@ class DeleteNodePoolResponse(AbstractModel):
         self.taskId = params.get("taskId")
 
 
+class DescribeNodePoolInstanceTypesRequest(AbstractModel):
+    def __init__(self):
+        pass
+
+    def _deserialize(self, params):
+        pass
+
+
+class DescribeNodePoolInstanceTypesResponse(AbstractModel):
+    def __init__(self):
+        self.requestId = None
+        self.instanceTypes = None
+
+    def _deserialize(self, params):
+        self.requestId = params.get("requestId")
+        if params.get("instanceTypes") is not None:
+            self.instanceTypes = []
+            for item in params.get("instanceTypes"):
+                obj = NodePoolInstanceType(item)
+                self.instanceTypes.append(obj)
+
+
+class NodePoolInstanceType(AbstractModel):
+    def __init__(self, params=None):
+        if params is None:
+            params = {}
+        if len(params) > 0:
+            self._deserialize(params)
+            return
+        self.instanceType = None
+        self.maxPods = None
+
+    def _deserialize(self, params):
+        self.instanceType = params.get("instanceType")
+        self.maxPods = params.get("maxPods")
+
+
 class DescribeClusterUserKubeconfigRequest(AbstractModel):
     def __init__(self):
         self.clusterId = None
@@ -1871,7 +1908,6 @@ class AddonInfo(AbstractModel):
         self.managed = None
         self.dependencies = None
         self.version = None
-        self.appVersion = None
         self.configSchema = None
         self.supportedActions = None
         self.architecture = None
@@ -1886,7 +1922,6 @@ class AddonInfo(AbstractModel):
         self.managed = params.get("managed")
         self.dependencies = params.get("dependencies")
         self.version = params.get("version")
-        self.appVersion = params.get("appVersion")
         self.configSchema = params.get("configSchema")
         self.supportedActions = params.get("supportedActions")
         self.architecture = params.get("architecture")
@@ -1978,7 +2013,6 @@ class ClusterAddonInfo(AbstractModel):
         self.version = None
         self.managed = None
         self.operationState = None
-        self.healthPhase = None
         self.config = None
 
     def _deserialize(self, params):
@@ -1989,7 +2023,6 @@ class ClusterAddonInfo(AbstractModel):
         self.version = params.get("version")
         self.managed = params.get("managed")
         self.operationState = params.get("operationState")
-        self.healthPhase = params.get("healthPhase")
         self.config = params.get("config")
 
 

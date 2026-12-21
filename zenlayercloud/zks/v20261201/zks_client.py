@@ -206,6 +206,15 @@ class ZksClient(AbstractClient):
         model._deserialize(response)
         return model
 
+    def DescribeNodePoolInstanceTypes(self, request):
+        """
+        查询单节点可分配的 Pod 地址数满足要求、可用于创建节点池的实例规格，及每个规格的最大 Pod 数上限。
+        """
+        response = self._api_call("DescribeNodePoolInstanceTypes", request)
+        model = models.DescribeNodePoolInstanceTypesResponse()
+        model._deserialize(response)
+        return model
+
     def DescribeClusterUserKubeconfig(self, request):
         """
         为当前用户获取访问集群的 kubeconfig。
